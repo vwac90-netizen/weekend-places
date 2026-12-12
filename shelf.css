@@ -1,0 +1,427 @@
+/* 첫 화면 = 지역 책장. 종이 바탕에 지역 책 5권이 꽂혀 있고, 고른 책이 돌아 나와 표지를 보인다.
+   움직임은 shelf.js 의 requestAnimationFrame 하나 + Web Animations 로만 한다(이 파일엔 keyframes 없음). */
+:root {
+  --paper: #edebe6;
+  --sheet: #f4f2ed;
+  --ink: #141414;
+  --muted: #6d6a63;
+  --accent: var(--color-primary);        /* 참고 디자인의 코발트 자리에 우리 초록 */
+  --rule: rgba(20, 20, 20, .9);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --H: min(46vh, 31vw);                  /* 책 높이. 모든 크기가 여기서 나온다 */
+  --sans: "Inter Tight", system-ui, "Malgun Gothic", sans-serif;
+  --serif: "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+  --color-bg: var(--sheet);
+}
+
+html, body { height: 100%; }
+body {
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+.detail { -webkit-user-select: text; user-select: text; }
+
+/* 작은 대문자 라벨 + 네모 테두리 라벨 */
+.lbl {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 10.5px;
+  line-height: 1;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.box {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+}
+.box:focus-visible, .tabs button:focus-visible, .arrow:focus-visible, .open-ring:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* 1. 위 막대 */
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: 84px;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.bar-left { justify-self: start; }
+.bar-right { justify-self: end; }
+.logo { display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--accent); }
+.logo-ko { font-family: var(--serif); font-weight: 700; font-size: 22px; letter-spacing: .04em; line-height: 1; }
+.logo-en { font-family: var(--sans); font-weight: 600; font-size: 9px; letter-spacing: .34em; padding-left: .34em; line-height: 1; }
+
+/* 2. 지역 탭(초록 덩어리가 미끄러진다) */
+.tabs {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  top: calc(50% - var(--H) / 2 - 86px);
+  transform: translateX(-50%);
+  display: flex;
+}
+.tabs button {
+  position: relative;
+  z-index: 1;
+  height: 23px;
+  padding: 0 11px;
+  margin-left: -1px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .45s var(--ease-out);
+}
+.tabs button[aria-current="true"] { color: #fff; }
+.tab-ind {
+  position: absolute;
+  top: 0; left: 0;
+  height: 23px;
+  width: 0;
+  background: var(--accent);
+  transition: transform .6s var(--ease-out), width .6s var(--ease-out);
+}
+
+/* 3. 책장(3D 무대) */
+.shelf {
+  position: fixed;
+  left: 0; right: 0;
+  top: calc(50% - var(--H) / 2 - 40px);
+  height: calc(var(--H) + 80px);
+  perspective: 2200px;
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+  z-index: 10;
+}
+.stage { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.plank {
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(50% + var(--H) / 2 + 1px);
+  height: 1px;
+  background: var(--rule);
+  opacity: .35;
+}
+.book {
+  position: absolute;
+  left: 0; top: 0;
+  width: 0; height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  cursor: pointer;
+}
+.face {
+  position: absolute;
+  top: calc(var(--h) / -2);
+  height: var(--h);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+
+/* 책등: 지역 색 천 + 세로 제목 + 아래 곳 수 */
+.sp {
+  width: var(--ws);
+  left: calc(var(--ws) / -2);
+  transform: translateZ(calc(var(--d) / 2));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--h) * .05) 0 calc(var(--h) * .045);
+  color: #f3ecdc;
+  background:
+    linear-gradient(to bottom, transparent 7%, rgba(243, 236, 220, .55) 7%, rgba(243, 236, 220, .55) 7.6%, transparent 7.6%,
+                    transparent 92.4%, rgba(243, 236, 220, .55) 92.4%, rgba(243, 236, 220, .55) 93%, transparent 93%),
+    linear-gradient(to right, rgba(0, 0, 0, .18), transparent 18%, transparent 82%, rgba(0, 0, 0, .22)),
+    var(--c);
+}
+.sp-top { font-size: calc(var(--ws) * .16); letter-spacing: .12em; margin-top: calc(var(--h) * .04); }
+.sp-title {
+  writing-mode: vertical-rl;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: calc(var(--ws) * .5);
+  letter-spacing: .18em;
+  line-height: 1;
+}
+.sp-en { writing-mode: vertical-rl; font-size: calc(var(--ws) * .15); letter-spacing: .2em; opacity: .85; }
+.sp-n {
+  height: auto;
+  padding: .45em .35em;
+  border-color: currentColor;
+  color: inherit;
+  font-size: calc(var(--ws) * .15);
+  margin-bottom: calc(var(--h) * .035);
+}
+
+/* 표지: 크림색 종이 + 지역 이름 + 대표 사진(지역 색 두 톤) */
+.cv {
+  width: var(--d);
+  left: calc(var(--d) / -2);
+  transform: rotateY(90deg) translateZ(calc(var(--ws) / 2));
+  box-shadow: 0 30px 60px -28px rgba(20, 16, 10, .55);
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--d) * .07);
+  gap: calc(var(--d) * .035);
+  color: var(--ink);
+  background:
+    linear-gradient(to right, rgba(0, 0, 0, .12), transparent 4%),
+    #f1ebdd;
+}
+.cv-top { display: flex; justify-content: space-between; font-size: calc(var(--d) * .045); padding-bottom: .7em; border-bottom: 1px solid var(--rule); }
+.cv-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: calc(var(--d) * .24);
+  line-height: 1;
+  letter-spacing: -.01em;
+  color: var(--c);
+}
+.cv-en { font-size: calc(var(--d) * .05); color: var(--c); margin-top: -.2em; }
+.cv-photo {
+  flex: 1;
+  min-height: 0;
+  border-radius: 1px;
+  background-color: var(--c);
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: luminosity;
+}
+.cv-foot { display: flex; justify-content: space-between; align-items: center; font-size: calc(var(--d) * .045); }
+.cv-foot .box { height: auto; padding: .4em .5em; }
+
+/* 4. 펼치기 동그라미(표지 왼쪽 아래) */
+.open-ring {
+  position: fixed;
+  z-index: 35;
+  width: 42px; height: 42px;
+  margin: -21px 0 0 -21px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  background: rgba(237, 235, 230, .75);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transform: scale(0);
+  padding: 0;
+}
+.open-ring svg { width: 12px; height: 12px; margin-left: 2px; }
+
+/* 5. 아래 글(마스크 안에서 위아래로 미끄러진다) */
+.caption {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  top: calc(50% + var(--H) / 2 + 30px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  pointer-events: none;
+}
+.cap-mask { position: relative; overflow: hidden; width: min(92vw, 760px); text-align: center; }
+.cap-mask > span { display: block; }
+.cap-mask > span + span { position: absolute; inset: 0; }
+.cap-title { font-family: var(--serif); font-weight: 500; font-size: 31px; line-height: 1.12; letter-spacing: -.01em; }
+.cap-sub { color: var(--accent); font-weight: 500; }
+.cap-meta { font-family: var(--sans); font-weight: 500; font-size: 11px; letter-spacing: .08em; }
+
+/* 6. 화살표 */
+.arrow {
+  position: fixed;
+  z-index: 30;
+  top: calc(50% + var(--H) / 2 + 40px);
+  width: 44px; height: 44px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.arrow svg { width: 18px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.arrow-prev { left: 20px; }
+.arrow-next { right: 20px; }
+.arrow:disabled { color: var(--muted); opacity: .4; cursor: default; }
+
+/* 7. 아래 줄 */
+.foot {
+  position: fixed;
+  z-index: 30;
+  left: 32px; right: 32px; bottom: 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.foot-hint { color: var(--muted); }
+.cover-credits {
+  position: fixed;
+  z-index: 45;
+  right: 32px; bottom: 56px;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 12px 16px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  font-size: .8rem;
+  color: var(--muted);
+}
+.cover-credits ul { margin: 0; padding-left: 16px; }
+
+/* 종이 결: 책장과 글 위, 펼친 종이 아래 */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: .55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 8. 마우스 동그라미(마우스가 있는 화면, 책장에서만) */
+.cursor { display: none; }
+@media (pointer: fine) {
+  html:not(.is-open), html:not(.is-open) body, html:not(.is-open) button, html:not(.is-open) a { cursor: none; }
+  .cursor {
+    display: block;
+    position: fixed;
+    left: 0; top: 0;
+    width: 58px; height: 58px;
+    margin: -29px 0 0 -29px;
+    z-index: 100;
+    pointer-events: none;
+  }
+  html.is-open .cursor { visibility: hidden; }
+}
+.cursor-ring {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  transition: transform .5s var(--ease-out), background-color .4s var(--ease-out), border-color .4s var(--ease-out);
+}
+.cursor-dot {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 6px; height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform .4s var(--ease-out);
+}
+.cursor-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: 600 10px/1.25 var(--sans);
+  letter-spacing: .1em;
+  color: #fff;
+  transform: scale(0);
+  transition: transform .45s var(--ease-out);
+}
+.cursor.spine .cursor-ring { transform: scale(.72); }
+.cursor.btn .cursor-ring { transform: scale(.55); }
+.cursor.btn .cursor-dot { transform: scale(0); }
+.cursor.open .cursor-ring { transform: scale(1.75); background: var(--accent); border-color: var(--accent); }
+.cursor.open .cursor-dot { transform: scale(0); }
+.cursor.open .cursor-label { transform: scale(1); }
+
+/* ② 펼친 종이 */
+.detail {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  visibility: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--sheet);
+  color: var(--color-text);
+}
+.detail.is-shown { visibility: visible; }
+.d-bar {
+  position: relative;
+  height: 84px;
+  display: grid;
+  place-items: center;
+}
+.d-close { position: absolute; left: 32px; top: 31px; background: var(--sheet); }
+.d-head {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 16px 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4vw;
+  align-items: center;
+}
+.d-text { display: flex; flex-direction: column; gap: 14px; max-width: 560px; }
+.d-mask { overflow: hidden; }
+.d-mask > * { margin: 0; }
+.d-sub { color: var(--accent); }
+.d-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(44px, 5.4vw, 84px);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+.d-meta { color: var(--muted); }
+.d-desc { font-family: var(--serif); font-size: 17px; line-height: 1.6; max-width: 42ch; color: var(--ink); }
+.poster { height: min(46vh, 380px); aspect-ratio: 474 / 600; display: block; }
+#poster-img { filter: grayscale(1) contrast(1.08); mix-blend-mode: multiply; }
+
+@media (max-width: 767px) {
+  :root { --H: min(60vw, 40svh); }
+  .bar { height: 64px; padding: 0 16px; }
+  .logo-ko { font-size: 17px; }
+  .logo-en { font-size: 7.5px; }
+  .bar .lbl, .foot .lbl { font-size: 9px; }
+  .bar-right { display: none; }
+  .tabs { top: calc(50% - var(--H) / 2 - 70px); }
+  .tabs button { padding: 0 7px; font-size: 9px; }
+  .cap-title { font-size: 24px; }
+  .arrow-prev { left: 6px; }
+  .arrow-next { right: 6px; }
+  .foot { left: 16px; right: 16px; bottom: 18px; }
+  .cover-credits { right: 16px; bottom: 44px; }
+  .d-bar { height: 64px; }
+  .d-close { left: 16px; top: 21px; }
+  .d-head { grid-template-columns: 1fr; gap: 20px; }
+  .poster { order: -1; height: 34svh; justify-self: center; }
+  .d-title { font-size: 42px; }
+  .d-desc { font-size: 16px; }
+}

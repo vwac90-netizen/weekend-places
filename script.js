@@ -205,7 +205,10 @@ function makeCard(p, index) {
   return { card, mapBtn, thumb };
 }
 
+const regionListeners = [];
+
 function render() {
+  regionListeners.forEach(fn => fn(region));
   regionsEl.querySelectorAll('button').forEach(b => {
     b.setAttribute('aria-pressed', String(b.dataset.region === region));
   });
@@ -256,8 +259,16 @@ function render() {
     shown.push(item);
   });
 
+  fitShown(true);
+}
+
+// 지금 보이는 마커가 다 들어오게 지도를 맞춘다.
+function fitShown(fly) {
   const pts = shown.filter(s => s.marker).map(s => s.marker.getLatLng());
-  if (map && pts.length) map.flyToBounds(L.latLngBounds(pts), { padding: [32, 32], maxZoom: 14, duration: .6 });
+  if (!map || !pts.length) return;
+  const b = L.latLngBounds(pts);
+  if (fly) map.flyToBounds(b, { padding: [32, 32], maxZoom: 14, duration: .6 });
+  else map.fitBounds(b, { padding: [32, 32], maxZoom: 14 });
 }
 
 async function start() {
@@ -287,6 +298,13 @@ async function start() {
   }
   if (!credits.children.length) credits.closest('footer').hidden = true;
   if (data.regions.length) { region = data.regions[0]; render(); }
+  return data;
 }
 
-start();
+// 책장(shelf.js)이 쓰는 연결: 데이터 · 지역 고르기 · 지도 다시 맞추기 · 지역이 바뀌면 알림
+window.WP = {
+  ready: start(),
+  select(r) { if (r !== region) { region = r; render(); } },
+  refreshMap() { if (map) { map.invalidateSize(); fitShown(false); } },
+  onRegion(fn) { regionListeners.push(fn); },
+};
