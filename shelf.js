@@ -360,6 +360,8 @@
     if (!FINE) $('hint').textContent = '밀어서 고르기 · 표지를 눌러 펼치기';
   }
 
+  // 예전 script.js 가 캐시에 남아 WP 가 없으면 책장을 그리지 않는다(오류로 멈추지 않게).
+  if (!window.WP || !window.WP.ready) { console.warn('script.js 가 예전 판입니다. 새로고침해 주세요.'); return; }
   window.WP.ready.then(data => {
     if (!data || !data.regions || !data.regions.length) return;
     build(data);
