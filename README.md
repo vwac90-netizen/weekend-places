@@ -67,3 +67,5 @@ python -m http.server 8080
 - HTML · CSS · JavaScript만 사용(서버 · DB 없음)
 - 지도: [Leaflet](https://leafletjs.com/) 1.9.4 + [OpenStreetMap](https://www.openstreetmap.org/copyright) 타일(API 키 필요 없음)
 - 배포: GitHub Pages(main 브랜치 맨 위 폴더)
+
+- 테스트 줄
