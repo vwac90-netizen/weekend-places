@@ -16,7 +16,10 @@
       "source": "https://mediahub.seoul.go.kr/archives/2018883",
       "lat": 37.57975,
       "lng": 126.97668,
-      "geo": "https://www.openstreetmap.org/relation/5501517"
+      "geo": "https://www.openstreetmap.org/relation/5501517",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg/960px-%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "서울관광 아카이브 · 공공누리 1유형 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg"
     },
     {
       "region": "서울",
@@ -27,7 +30,10 @@
       "source": "https://mediahub.seoul.go.kr/archives/2018883",
       "lat": 37.58239,
       "lng": 126.98586,
-      "geo": "https://www.openstreetmap.org/node/2669684119"
+      "geo": "https://www.openstreetmap.org/node/2669684119",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Bukchon_Hanok_Village_%EB%B6%81%EC%B4%8C_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_October_1_2020_15.jpg/960px-Bukchon_Hanok_Village_%EB%B6%81%EC%B4%8C_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_October_1_2020_15.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "S h y numis · CC BY-SA 4.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Bukchon_Hanok_Village_%EB%B6%81%EC%B4%8C_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_October_1_2020_15.jpg"
     },
     {
       "region": "서울",
@@ -38,7 +44,10 @@
       "source": "https://mediahub.seoul.go.kr/archives/2018883",
       "lat": 37.55221,
       "lng": 126.98796,
-      "geo": "https://www.openstreetmap.org/node/288169256"
+      "geo": "https://www.openstreetmap.org/node/288169256",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Seoul_Aerial_Shot_13.jpg/960px-Seoul_Aerial_Shot_13.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Republic of Korea · CC BY-SA 2.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Seoul_Aerial_Shot_13.jpg"
     },
     {
       "region": "서울",
@@ -49,7 +58,10 @@
       "source": "https://mediahub.seoul.go.kr/archives/179422",
       "lat": 37.55127,
       "lng": 126.98828,
-      "geo": "https://www.openstreetmap.org/node/3863007895"
+      "geo": "https://www.openstreetmap.org/node/3863007895",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Seoul_Tower_%284394893276%29.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "imageCredit": "Christopher from Shanghai, China · CC BY 2.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Seoul_Tower_%284394893276%29.jpg"
     },
     {
       "region": "서울",
@@ -60,7 +72,10 @@
       "source": "https://www.seoul.go.kr/story/seoulhistory/pc.html",
       "lat": 37.52396,
       "lng": 126.98031,
-      "geo": "https://www.openstreetmap.org/way/168364800"
+      "geo": "https://www.openstreetmap.org/way/168364800",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/National_Museum_of_Korea%2C_Seoul_%282%29_%2840236586235%29.jpg/960px-National_Museum_of_Korea%2C_Seoul_%282%29_%2840236586235%29.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Richard Mortel from Riyadh, Saudi Arabia · CC BY 2.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Korea%2C_Seoul_%282%29_%2840236586235%29.jpg"
     },
     {
       "region": "서울",
@@ -71,7 +86,10 @@
       "source": "https://mediahub.seoul.go.kr/archives/2018883",
       "lat": 37.54359,
       "lng": 127.04474,
-      "geo": "https://www.openstreetmap.org/node/6312484234"
+      "geo": "https://www.openstreetmap.org/node/6312484234",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Seoul_Forest_%EC%84%9C%EC%9A%B8%EC%88%B2.jpg/960px-Seoul_Forest_%EC%84%9C%EC%9A%B8%EC%88%B2.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Christian Bolz · CC BY-SA 4.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Seoul_Forest_%EC%84%9C%EC%9A%B8%EC%88%B2.jpg"
     },
     {
       "region": "서울",
@@ -82,7 +100,10 @@
       "source": "https://mediahub.seoul.go.kr/archives/2018883",
       "lat": 37.46874,
       "lng": 126.94533,
-      "geo": "https://www.openstreetmap.org/node/8401534566"
+      "geo": "https://www.openstreetmap.org/node/8401534566",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Gwanaksan_Seoul_KR.jpg/960px-Gwanaksan_Seoul_KR.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Wolfgang Schaefer (photographer) · CC BY-SA 3.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Gwanaksan_Seoul_KR.jpg"
     },
     {
       "region": "서울",
@@ -94,7 +115,10 @@
       "source": "https://mediahub.seoul.go.kr/archives/2018883",
       "lat": 37.55817,
       "lng": 126.97763,
-      "geo": "https://www.openstreetmap.org/node/357843504"
+      "geo": "https://www.openstreetmap.org/node/357843504",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Namdaemun_market%282%29.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "imageCredit": "Jocelyndurrey · CC BY-SA 4.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Namdaemun_market%282%29.jpg"
     },
     {
       "region": "서울",
@@ -105,7 +129,10 @@
       "source": "https://mediahub.seoul.go.kr/archives/2018883",
       "lat": 37.56131,
       "lng": 126.98509,
-      "geo": "https://www.openstreetmap.org/relation/3884091"
+      "geo": "https://www.openstreetmap.org/relation/3884091",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/%EB%AA%85%EB%8F%998%EA%B8%B8_%EA%B1%B0%EB%A6%AC_%282020.03%29.jpg/960px-%EB%AA%85%EB%8F%998%EA%B8%B8_%EA%B1%B0%EB%A6%AC_%282020.03%29.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "서울연구데이터서비스 · 공공누리 1유형 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:%EB%AA%85%EB%8F%998%EA%B8%B8_%EA%B1%B0%EB%A6%AC_%282020.03%29.jpg"
     },
     {
       "region": "부산",
@@ -116,7 +143,10 @@
       "source": "https://www.wikitree.co.kr/articles/393423",
       "lat": 35.15918,
       "lng": 129.15903,
-      "geo": "https://www.openstreetmap.org/node/4943685023"
+      "geo": "https://www.openstreetmap.org/node/4943685023",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Haeundae_Beach_in_Busan.jpg/960px-Haeundae_Beach_in_Busan.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "StephNurnberg · CC BY 2.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Haeundae_Beach_in_Busan.jpg"
     },
     {
       "region": "부산",
@@ -127,7 +157,10 @@
       "source": "https://www.wikitree.co.kr/articles/393423",
       "lat": 35.05851,
       "lng": 129.08769,
-      "geo": "https://www.openstreetmap.org/way/131451630"
+      "geo": "https://www.openstreetmap.org/way/131451630",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Korea-Busan-Taejongdae-03.jpg/960px-Korea-Busan-Taejongdae-03.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "*intacto · CC BY 2.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Korea-Busan-Taejongdae-03.jpg"
     },
     {
       "region": "부산",
@@ -138,7 +171,10 @@
       "source": "https://www.wikitree.co.kr/articles/393423",
       "lat": 35.09634,
       "lng": 129.00879,
-      "geo": "https://www.openstreetmap.org/way/382693934"
+      "geo": "https://www.openstreetmap.org/way/382693934",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Gamcheon_Colored_Houses%2C_Busan%2C_Korea.jpg/960px-Gamcheon_Colored_Houses%2C_Busan%2C_Korea.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Ken Eckert · CC BY-SA 4.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Gamcheon_Colored_Houses%2C_Busan%2C_Korea.jpg"
     },
     {
       "region": "부산",
@@ -149,7 +185,10 @@
       "source": "https://www.wikitree.co.kr/articles/393423",
       "lat": 35.07551,
       "lng": 129.01731,
-      "geo": "https://www.openstreetmap.org/way/474957001"
+      "geo": "https://www.openstreetmap.org/way/474957001",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Busan_-_Songdo_beach.jpg/960px-Busan_-_Songdo_beach.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Michiel1972 · CC BY-SA 3.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Busan_-_Songdo_beach.jpg"
     },
     {
       "region": "부산",
@@ -161,7 +200,10 @@
       "source": "https://www.wikitree.co.kr/articles/393423",
       "lat": 35.09574,
       "lng": 129.02512,
-      "geo": "https://www.openstreetmap.org/way/502017125"
+      "geo": "https://www.openstreetmap.org/way/502017125",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Jagalchi_Market_20200523_019.jpg/960px-Jagalchi_Market_20200523_019.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Mobius6 · CC BY-SA 4.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Jagalchi_Market_20200523_019.jpg"
     },
     {
       "region": "부산",
@@ -172,7 +214,10 @@
       "source": "https://www.wikitree.co.kr/articles/393423",
       "lat": 35.1555,
       "lng": 129.14728,
-      "geo": "https://www.openstreetmap.org/way/1564921650"
+      "geo": "https://www.openstreetmap.org/way/1564921650",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/View_from_Igidae.jpg/960px-View_from_Igidae.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "travel oriented · CC BY-SA 2.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:View_from_Igidae.jpg"
     },
     {
       "region": "강릉",
@@ -183,7 +228,10 @@
       "source": "https://v.daum.net/v/BNW6Wxo953",
       "lat": 37.79475,
       "lng": 128.89636,
-      "geo": "https://www.openstreetmap.org/way/468962074"
+      "geo": "https://www.openstreetmap.org/way/468962074",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Gyeongpodae_Pavilion_Gangneung.JPG/960px-Gyeongpodae_Pavilion_Gangneung.JPG?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Scroozle · CC BY-SA 3.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Gyeongpodae_Pavilion_Gangneung.JPG"
     },
     {
       "region": "강릉",
@@ -194,7 +242,10 @@
       "source": "https://v.daum.net/v/BNW6Wxo953",
       "lat": 37.80447,
       "lng": 128.9053,
-      "geo": "https://www.openstreetmap.org/node/9295646606"
+      "geo": "https://www.openstreetmap.org/node/9295646606",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/%EA%B2%BD%ED%8F%AC%ED%95%B4%EB%B3%80.jpg/960px-%EA%B2%BD%ED%8F%AC%ED%95%B4%EB%B3%80.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Iddd00 · CC BY-SA 4.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%ED%8F%AC%ED%95%B4%EB%B3%80.jpg"
     },
     {
       "region": "강릉",
@@ -205,7 +256,10 @@
       "source": "https://v.daum.net/v/BNW6Wxo953",
       "lat": 37.77897,
       "lng": 128.88008,
-      "geo": "https://www.openstreetmap.org/node/9295645960"
+      "geo": "https://www.openstreetmap.org/node/9295645960",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Ojukheon_sarangchae.jpg/960px-Ojukheon_sarangchae.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "User:Altostratus · CC BY-SA 4.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Ojukheon_sarangchae.jpg"
     },
     {
       "region": "강릉",
@@ -216,7 +270,10 @@
       "source": "https://v.daum.net/v/BNW6Wxo953",
       "lat": 37.69183,
       "lng": 129.03251,
-      "geo": "https://www.openstreetmap.org/node/4292242739"
+      "geo": "https://www.openstreetmap.org/node/4292242739",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Korail_Class_9000_Jeongdongjin.jpg/960px-Korail_Class_9000_Jeongdongjin.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Kabelleger / David Gubler (http://www.bahnbilder.c · CC BY-SA 3.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Korail_Class_9000_Jeongdongjin.jpg"
     },
     {
       "region": "강릉",
@@ -250,7 +307,10 @@
       "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
       "lat": 35.78899,
       "lng": 129.33089,
-      "geo": "https://www.openstreetmap.org/way/382655135"
+      "geo": "https://www.openstreetmap.org/way/382655135",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Lotus_Flower_Bridge_and_Seven_Treasure_Bridge_at_Bulguksa_in_Gyeongju%2C_Korea.jpg/960px-Lotus_Flower_Bridge_and_Seven_Treasure_Bridge_at_Bulguksa_in_Gyeongju%2C_Korea.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "미상Unknown author · 퍼블릭 도메인 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Lotus_Flower_Bridge_and_Seven_Treasure_Bridge_at_Bulguksa_in_Gyeongju%2C_Korea.jpg"
     },
     {
       "region": "경주",
@@ -262,7 +322,10 @@
       "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
       "lat": 35.7948,
       "lng": 129.3492,
-      "geo": "https://www.openstreetmap.org/way/382647781"
+      "geo": "https://www.openstreetmap.org/way/382647781",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Front_view_of_Seokguram_from_front_chamber.jpg/960px-Front_view_of_Seokguram_from_front_chamber.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Seok-Hong, Han · 공공누리 1유형 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Front_view_of_Seokguram_from_front_chamber.jpg"
     },
     {
       "region": "경주",
@@ -273,7 +336,10 @@
       "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol151/html/sub1-3.html",
       "lat": 35.83895,
       "lng": 129.21193,
-      "geo": "https://www.openstreetmap.org/way/382249596"
+      "geo": "https://www.openstreetmap.org/way/382249596",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/%EB%8C%80%EB%A6%89%EC%9B%90.jpg/960px-%EB%8C%80%EB%A6%89%EC%9B%90.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "손묵광 · CC BY-SA 4.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:%EB%8C%80%EB%A6%89%EC%9B%90.jpg"
     },
     {
       "region": "경주",
@@ -284,7 +350,10 @@
       "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
       "lat": 35.8347,
       "lng": 129.21898,
-      "geo": "https://www.openstreetmap.org/way/382132601"
+      "geo": "https://www.openstreetmap.org/way/382132601",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Cheomseongdae-1.jpg/960px-Cheomseongdae-1.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Zsinj · CC BY-SA 4.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Cheomseongdae-1.jpg"
     },
     {
       "region": "경주",
@@ -295,7 +364,10 @@
       "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
       "lat": 35.8347,
       "lng": 129.22644,
-      "geo": "https://www.openstreetmap.org/way/477417220"
+      "geo": "https://www.openstreetmap.org/way/477417220",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/%EB%8F%99%EA%B6%81%EA%B3%BC_%EC%9B%94%EC%A7%80.jpg/960px-%EB%8F%99%EA%B6%81%EA%B3%BC_%EC%9B%94%EC%A7%80.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "국가유산청 · CC BY-SA 4.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:%EB%8F%99%EA%B6%81%EA%B3%BC_%EC%9B%94%EC%A7%80.jpg"
     },
     {
       "region": "경주",
@@ -306,7 +378,10 @@
       "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
       "lat": 35.8389,
       "lng": 129.2098,
-      "geo": "https://www.openstreetmap.org/node/3756798918"
+      "geo": "https://www.openstreetmap.org/node/3756798918",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Hwanglidangil_Flea_Market.jpg/960px-Hwanglidangil_Flea_Market.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Choi2451 · CC BY-SA 3.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Hwanglidangil_Flea_Market.jpg"
     },
     {
       "region": "경주",
@@ -317,7 +392,10 @@
       "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
       "lat": 35.82965,
       "lng": 129.21492,
-      "geo": "https://www.openstreetmap.org/node/5570689923"
+      "geo": "https://www.openstreetmap.org/node/5570689923",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/%EA%B5%90%EC%B4%8C%EB%A7%88%EC%9D%843.jpg/960px-%EA%B5%90%EC%B4%8C%EB%A7%88%EC%9D%843.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Gcd822 · CC BY-SA 4.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:%EA%B5%90%EC%B4%8C%EB%A7%88%EC%9D%843.jpg"
     },
     {
       "region": "제주도",
@@ -328,7 +406,10 @@
       "source": "https://viva100.com/article/20260504500522",
       "lat": 33.51604,
       "lng": 126.51199,
-      "geo": "https://www.openstreetmap.org/node/538148519"
+      "geo": "https://www.openstreetmap.org/node/538148519",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/KOCIS_Jeju_Island_%285982717071%29.jpg/960px-KOCIS_Jeju_Island_%285982717071%29.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "코리아넷 / 해외문화홍보원 · CC BY-SA 2.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:KOCIS_Jeju_Island_%285982717071%29.jpg"
     },
     {
       "region": "제주도",
@@ -351,7 +432,10 @@
       "source": "https://viva100.com/article/20260504500522",
       "lat": 33.51224,
       "lng": 126.52759,
-      "geo": "https://www.openstreetmap.org/relation/20998698"
+      "geo": "https://www.openstreetmap.org/relation/20998698",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Jeju_dongmun_market_1.JPG/960px-Jeju_dongmun_market_1.JPG?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "thddbwnd · CC BY 3.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Jeju_dongmun_market_1.JPG"
     },
     {
       "region": "제주도",
@@ -362,7 +446,10 @@
       "source": "https://viva100.com/article/20260504500522",
       "lat": 33.39511,
       "lng": 126.24028,
-      "geo": "https://www.openstreetmap.org/node/368950786"
+      "geo": "https://www.openstreetmap.org/node/368950786",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Hyeopjae.jpg/960px-Hyeopjae.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Lcarrion88 · CC BY-SA 4.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:Hyeopjae.jpg"
     },
     {
       "region": "제주도",
@@ -374,7 +461,10 @@
       "source": "https://viva100.com/article/20260504500522",
       "lat": 33.30595,
       "lng": 126.28949,
-      "geo": "https://www.openstreetmap.org/relation/5260535"
+      "geo": "https://www.openstreetmap.org/relation/5260535",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/O%27Sulloc_Tea_Museum.jpg/960px-O%27Sulloc_Tea_Museum.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageCredit": "Christian Bolz · CC BY-SA 4.0 · 위키미디어 공용",
+      "imagePage": "https://commons.wikimedia.org/wiki/File:O%27Sulloc_Tea_Museum.jpg"
     }
   ]
 }

@@ -12,7 +12,7 @@ const empty = v => v === undefined || v === null || (typeof v === 'string' && v.
 async function opensAsImage(url) {
   for (const method of ['HEAD', 'GET']) {
     try {
-      const r = await fetch(url, { method, redirect: 'follow', signal: AbortSignal.timeout(15000) });
+      const r = await fetch(url, { method, redirect: 'follow', headers: { 'User-Agent': 'weekend-places-check/0.1 (https://github.com/vwac90-netizen/weekend-places)' }, signal: AbortSignal.timeout(15000) });
       const type = r.headers.get('content-type') || '';
       if (r.status === 200 && type.startsWith('image/')) return null;
       if (method === 'GET') return `열리지 않음(${r.status}, ${type || '형식 없음'})`;
