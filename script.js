@@ -100,9 +100,79 @@ function emptyBox(message, action) {
   return box;
 }
 
+// 장소 종류별 그림(직접 그린 SVG, 160×80). 움직일 부분은 class="m m-이름".
+// 색은 style.css 의 .scene 규칙이 변수로 칠한다(c1 대표 색 · c2 진한 색 · cw 흰색 · ca 해 · 불빛).
+const WAVE = 'q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0';
+const SCENES = {
+  바다: `<circle class="ca m m-rise" cx="124" cy="26" r="11"/>
+    <path class="c1 m m-wave" d="M-20 50 ${WAVE} V80 H-20z"/>
+    <path class="c2 m m-wave2" d="M-20 62 ${WAVE} V80 H-20z"/>`,
+  산: `<circle class="ca m m-rise" cx="40" cy="30" r="10"/>
+    <polygon class="c1" points="0,80 52,26 104,80"/><polygon class="c2" points="58,80 112,18 166,80"/>
+    <polygon class="cw" points="112,18 102,30 122,30"/>`,
+  궁궐: `<g class="m m-drift"><ellipse class="cw" cx="28" cy="18" rx="13" ry="5"/><ellipse class="cw" cx="40" cy="15" rx="9" ry="5"/></g>
+    <path class="c2" d="M28 40 Q80 20 132 40 L124 45 H36z"/><rect class="c1" x="44" y="45" width="72" height="27"/>
+    <rect class="cw" x="72" y="54" width="16" height="18"/><rect class="c2" x="20" y="72" width="120" height="8"/>`,
+  누각: `<path class="c2" d="M44 30 Q80 14 116 30 L110 34 H50z"/>
+    <rect class="c2" x="54" y="34" width="4" height="22"/><rect class="c2" x="78" y="34" width="4" height="22"/><rect class="c2" x="102" y="34" width="4" height="22"/>
+    <rect class="c1" x="48" y="56" width="64" height="5"/><rect class="c1" x="0" y="64" width="160" height="16"/>
+    <ellipse class="cw m m-ripple" cx="80" cy="72" rx="26" ry="2.5"/>`,
+  마을: `<polygon class="c2" points="20,48 40,32 60,48"/><rect class="c1" x="24" y="48" width="32" height="26"/>
+    <polygon class="c2" points="62,44 84,26 106,44"/><rect class="c1" x="66" y="44" width="36" height="30"/>
+    <polygon class="c2" points="108,50 126,36 144,50"/><rect class="c1" x="112" y="50" width="28" height="24"/>
+    <rect class="ca m m-light" x="34" y="56" width="10" height="8"/><rect class="ca m m-light2" x="78" y="52" width="12" height="9"/><rect class="ca m m-light" x="120" y="58" width="10" height="8"/>`,
+  박물관: `<g class="m m-drift"><ellipse class="cw" cx="128" cy="16" rx="13" ry="5"/></g>
+    <polygon class="c2" points="38,34 80,16 122,34"/><rect class="c2" x="40" y="34" width="80" height="5"/>
+    <rect class="c1" x="46" y="40" width="8" height="28"/><rect class="c1" x="62" y="40" width="8" height="28"/><rect class="c1" x="90" y="40" width="8" height="28"/><rect class="c1" x="106" y="40" width="8" height="28"/>
+    <rect class="ca m m-light" x="74" y="48" width="12" height="20"/><rect class="c2" x="34" y="68" width="92" height="7"/>`,
+  시장: `<rect class="c1" x="34" y="42" width="92" height="32"/><rect class="cw" x="44" y="52" width="72" height="14"/>
+    <g class="m m-swing"><path class="c2" d="M28 26 H132 V38 q-6.5 8 -13 0 q-6.5 8 -13 0 q-6.5 8 -13 0 q-6.5 8 -13 0 q-6.5 8 -13 0 q-6.5 8 -13 0 q-6.5 8 -13 0 q-6.5 8 -13 0z"/></g>
+    <circle class="ca" cx="56" cy="58" r="5"/><circle class="ca" cx="74" cy="58" r="5"/><circle class="c2" cx="92" cy="58" r="5"/><circle class="ca" cx="104" cy="58" r="5"/>`,
+  유적: `<circle class="cw m m-twinkle" cx="24" cy="18" r="2"/><circle class="cw m m-twinkle2" cx="134" cy="14" r="2"/><circle class="cw m m-twinkle" cx="120" cy="34" r="1.6"/>
+    <rect class="c2" x="56" y="66" width="48" height="8"/><rect class="c1" x="62" y="52" width="36" height="14"/>
+    <rect class="c2" x="58" y="48" width="44" height="4"/><rect class="c1" x="66" y="36" width="28" height="12"/>
+    <rect class="c2" x="62" y="32" width="36" height="4"/><rect class="c1" x="70" y="22" width="20" height="10"/><rect class="c2" x="78" y="12" width="4" height="10"/>`,
+  전망대: `<polygon class="c1" points="0,80 40,52 84,64 120,46 160,60 160,80"/>
+    <rect class="c2" x="77" y="20" width="6" height="44"/><rect class="c2" x="68" y="26" width="24" height="9" rx="3"/>
+    <circle class="ca m m-blink" cx="80" cy="14" r="4"/>`,
+  공원: `<rect class="c1" x="0" y="68" width="160" height="12"/>
+    <g class="m m-sway"><rect class="c2" x="38" y="48" width="5" height="22"/><circle class="c1" cx="40" cy="40" r="15"/></g>
+    <g class="m m-sway2"><rect class="c2" x="84" y="44" width="5" height="26"/><circle class="c2" cx="86" cy="34" r="18"/></g>
+    <g class="m m-sway"><rect class="c2" x="124" y="52" width="4" height="18"/><circle class="c1" cx="126" cy="46" r="11"/></g>`,
+  거리: `<rect class="c1" x="14" y="30" width="30" height="44"/><rect class="c2" x="48" y="18" width="34" height="56"/>
+    <rect class="c1" x="86" y="36" width="26" height="38"/><rect class="c2" x="116" y="26" width="30" height="48"/>
+    <rect class="ca m m-light" x="22" y="38" width="6" height="6"/><rect class="ca m m-light2" x="58" y="28" width="6" height="6"/><rect class="ca m m-light" x="68" y="46" width="6" height="6"/>
+    <rect class="ca m m-light2" x="94" y="44" width="6" height="6"/><rect class="ca m m-light" x="126" y="34" width="6" height="6"/><rect class="c2" x="0" y="74" width="160" height="6"/>`,
+};
+
+function sceneButton(p) {
+  const b = el('button', 'thumb');
+  b.type = 'button';
+  // 같은 일을 하는 [지도에서 보기] 버튼이 있으니 키보드 · 화면 읽기에서는 건너뛴다(마우스 · 터치용 큰 누를 곳)
+  b.tabIndex = -1;
+  b.setAttribute('aria-hidden', 'true');
+  b.title = `${p.name} 지도에서 보기`;
+  const scene = () => `<svg class="scene" viewBox="0 0 160 80" preserveAspectRatio="xMidYMid slice">${SCENES[p.kind] || SCENES['산']}</svg>`;
+  if (!p.image) { b.innerHTML = scene(); return b; }
+
+  // 대표 사진(위키미디어 공용). 안 열리면 종류 그림으로 바꾼다.
+  const img = el('img', 'photo');
+  img.src = p.image;
+  img.alt = '';
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.referrerPolicy = 'no-referrer';
+  img.addEventListener('load', () => b.classList.add('is-loaded'));
+  img.addEventListener('error', () => { b.innerHTML = scene(); });
+  b.append(img);
+  return b;
+}
+
 function makeCard(p, index) {
   const card = el('article', 'card enter');
   card.style.setProperty('--i', index);
+  const thumb = map && hasPos(p) ? sceneButton(p) : null;
+  if (thumb) card.append(thumb);
 
   const meta = el('div', 'meta');
   meta.append(el('span', 'label kind', p.kind));
@@ -132,7 +202,7 @@ function makeCard(p, index) {
     actions.append(a);
   }
   card.append(actions);
-  return { card, mapBtn };
+  return { card, mapBtn, thumb };
 }
 
 function render() {
@@ -169,7 +239,7 @@ function render() {
     : `${region} · ${list.length}곳`;
 
   list.forEach((p, i) => {
-    const { card, mapBtn } = makeCard(p, i);
+    const { card, mapBtn, thumb } = makeCard(p, i);
     cardsEl.append(card);
 
     const item = { place: p, card, mapBtn, marker: null };
@@ -180,6 +250,7 @@ function render() {
       item.marker.on('click', () => activate(item, { fly: false, scroll: true }));
     }
     if (mapBtn) mapBtn.addEventListener('click', () => activate(item));
+    if (thumb) thumb.addEventListener('click', () => activate(item));
     // 마우스로는 카드 빈 곳을 눌러도 된다(버튼 · 링크는 각자 동작).
     card.addEventListener('click', e => { if (!e.target.closest('a, button')) activate(item); });
     shown.push(item);
@@ -208,6 +279,13 @@ async function start() {
     regionsEl.append(b);
   }
   indoorEl.addEventListener('change', render);
+
+  // 사진 출처는 카드에서 가리고 맨 아래 접힌 목록에만 둔다(라이선스상 출처 표시는 필요)
+  const credits = document.getElementById('credits');
+  for (const p of data.places.filter(x => x.image && x.imageCredit)) {
+    credits.append(el('li', '', `${p.region} ${p.name} — ${p.imageCredit}`));
+  }
+  if (!credits.children.length) credits.closest('footer').hidden = true;
   if (data.regions.length) { region = data.regions[0]; render(); }
 }
 
