@@ -223,7 +223,7 @@
       "name": "강릉중앙시장",
       "desc": "닭강정 · 어묵 등 먹거리 전통시장",
       "kind": "시장",
-      "indoor": null,
+      "indoor": false,
       "indoorSource": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=66096",
       "source": "https://v.daum.net/v/BNW6Wxo953",
       "lat": 37.75276,
