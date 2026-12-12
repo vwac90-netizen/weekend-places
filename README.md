@@ -2,8 +2,19 @@
 
 지역을 고르면 갈 만한 곳을 카드와 지도로 보여 주는 웹 앱 **「주말 어디갈까」** 입니다.
 
-- 공개 주소: https://vwac90-netizen.github.io/weekend-places/
-- 만든 계기: AI Next Circle 1기 3주차 세미나 「Vibe Coding을 통한 GitHub 코드 배포와 활용법」 실습(2026-12-12)
+만든 계기: AI Next Circle 1기 3주차 세미나 「Vibe Coding을 통한 GitHub 코드 배포와 활용법」 실습(2026-12-12)
+
+## 접속 주소
+
+| 무엇 | 주소 | 누가 열 수 있나 |
+|---|---|---|
+| **앱(바로 써 보기)** | **https://vwac90-netizen.github.io/weekend-places/** | 누구나 · PC와 휴대폰 브라우저 |
+| 공개 코드 저장소 | https://github.com/vwac90-netizen/weekend-places | 누구나 |
+| 실습 저장소(원본) | https://github.com/vwac90-netizen/github-lab | 나만(비공개) |
+| 내 컴퓨터 미리 보기 | http://localhost:8080/ | 로컬 서버를 켠 내 컴퓨터에서만(아래 "내 컴퓨터에서 보기") |
+
+- 앱 주소는 휴대폰에서 링크만 눌러도 열립니다. 설치는 필요 없습니다.
+- 코드를 바꿔 `weekend-places`에 올리면 1~2분 뒤 앱 주소에 반영됩니다. 바로 안 바뀌어 보이면 새로고침하세요(최대 10분 정도 예전 화면이 남을 수 있음).
 
 ## 할 수 있는 것
 
