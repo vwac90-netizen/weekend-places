@@ -3,6 +3,7 @@
     "서울",
     "부산",
     "강릉",
+    "경주",
     "제주도"
   ],
   "places": [
@@ -152,6 +153,55 @@
       "desc": "순두부 · 두부 요리로 유명한 마을",
       "kind": "마을",
       "source": "https://v.daum.net/v/BNW6Wxo953"
+    },
+    {
+      "region": "경주",
+      "name": "불국사",
+      "desc": "천년 역사를 품은 세계유산 사찰",
+      "kind": "유적",
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+    },
+    {
+      "region": "경주",
+      "name": "석굴암",
+      "desc": "본존불이 있는 신라 불교 예술의 석굴",
+      "kind": "유적",
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+    },
+    {
+      "region": "경주",
+      "name": "대릉원",
+      "desc": "천마총이 있는 신라 고분 공원",
+      "kind": "유적",
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol151/html/sub1-3.html"
+    },
+    {
+      "region": "경주",
+      "name": "첨성대",
+      "desc": "신라의 천문 관측소, 야경 명소",
+      "kind": "유적",
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+    },
+    {
+      "region": "경주",
+      "name": "동궁과 월지",
+      "desc": "신라 왕실 별궁과 달빛 연못",
+      "kind": "궁궐",
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+    },
+    {
+      "region": "경주",
+      "name": "황리단길",
+      "desc": "기와지붕 아래 카페 · 공방 골목",
+      "kind": "거리",
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+    },
+    {
+      "region": "경주",
+      "name": "교촌마을",
+      "desc": "월정교와 이어 걷는 한옥 마을",
+      "kind": "마을",
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
     }
   ]
 }
