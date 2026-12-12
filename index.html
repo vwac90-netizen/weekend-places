@@ -4,46 +4,134 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>주말 어디갈까</title>
+  <!-- 글꼴: 제목 Noto Serif KR · 작은 라벨 Inter Tight -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Noto+Serif+KR:wght@500;700&display=swap">
   <!-- 지도: Leaflet 1.9.4 + OpenStreetMap 타일 (API 키 필요 없음) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shelf.css">
 </head>
 <body>
-  <header class="top">
-    <div class="top-in">
-      <h1>주말 어디갈까</h1>
-      <p class="intro">이번 주말, 어디 갈지 고민될 때</p>
+  <!-- ① 첫 화면: 지역 책장 -->
+  <header class="bar">
+    <a class="box lbl bar-left" href="https://github.com/vwac90-netizen/weekend-places" target="_blank" rel="noopener noreferrer">저장소 / GitHub</a>
+    <div class="logo">
+      <span class="logo-ko">주말 어디갈까</span>
+      <span class="logo-en">WEEKEND PLACES</span>
     </div>
+    <span class="lbl bar-right" id="totals"></span>
   </header>
 
-  <main>
-    <div class="toolbar">
-      <div class="regions" role="group" aria-label="지역 고르기" id="regions"></div>
-      <label class="switch">
-        <input type="checkbox" id="indoor-only">
-        <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
-        <span class="switch-label">실내만 보기</span>
-      </label>
-    </div>
-    <p class="count" id="count" aria-live="polite"></p>
-    <div class="layout">
-      <section class="cards" id="cards" aria-label="갈 만한 곳"></section>
-      <div class="map-wrap">
-        <div class="map" id="map" role="region" aria-label="장소 지도"></div>
+  <nav class="tabs" id="tabs" aria-label="지역 고르기(책장)">
+    <span class="tab-ind" aria-hidden="true"></span>
+  </nav>
+
+  <section class="shelf" id="shelf" aria-label="지역 책장">
+    <div class="stage" id="stage"></div>
+    <div class="plank" aria-hidden="true"></div>
+  </section>
+
+  <button class="open-ring" id="open-ring" type="button" aria-label="이 지역 펼치기">
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 L11 6 L2 11 Z" fill="currentColor"/></svg>
+  </button>
+
+  <div class="caption" id="caption" aria-live="polite">
+    <div class="cap-mask cap-title" data-line="title"></div>
+    <div class="cap-mask lbl cap-sub" data-line="sub"></div>
+    <div class="cap-mask cap-meta" data-line="meta"></div>
+  </div>
+
+  <button class="arrow arrow-prev" id="prev" type="button" aria-label="이전 지역">
+    <svg viewBox="0 0 18 10" aria-hidden="true"><path d="M5 1 L1 5 L5 9 M1 5 H17"/></svg>
+  </button>
+  <button class="arrow arrow-next" id="next" type="button" aria-label="다음 지역">
+    <svg viewBox="0 0 18 10" aria-hidden="true"><path d="M13 1 L17 5 L13 9 M17 5 H1"/></svg>
+  </button>
+
+  <footer class="foot">
+    <span class="lbl foot-hint" id="hint">← → 고르기 · ENTER 펼치기</span>
+    <button class="box lbl" id="cover-credits-btn" type="button" aria-expanded="false" aria-controls="cover-credits">표지 사진 출처</button>
+  </footer>
+  <div class="cover-credits" id="cover-credits" hidden>
+    <ul id="cover-credits-list"></ul>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor-ring"></span><span class="cursor-dot"></span>
+    <span class="cursor-label">OPEN<br>펼치기</span>
+  </div>
+
+  <!-- ② 표지를 누르면 펼쳐지는 종이: 지역 소개 + 카드 · 지도 -->
+  <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title">
+    <div class="d-bar">
+      <button class="box lbl d-close" id="d-close" type="button">닫기 / CLOSE</button>
+      <div class="logo">
+        <span class="logo-ko">주말 어디갈까</span>
+        <span class="logo-en">WEEKEND PLACES</span>
       </div>
     </div>
-  </main>
 
-  <footer class="credits">
-    <details>
-      <summary class="btn">사진 출처</summary>
-      <ul id="credits"></ul>
-    </details>
-  </footer>
+    <section class="d-head">
+      <div class="d-text">
+        <div class="d-mask"><p class="lbl d-sub" id="d-sub"></p></div>
+        <div class="d-mask"><h1 class="d-title" id="d-title"></h1></div>
+        <div class="d-mask"><p class="lbl d-meta" id="d-meta"></p></div>
+        <div class="d-mask"><p class="d-desc" id="d-desc"></p></div>
+      </div>
+      <svg class="poster" id="poster" viewBox="0 0 474 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <filter id="ink" x="-50%" y="-50%" width="200%" height="200%">
+            <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <mask id="ink-mask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1000">
+            <g filter="url(#ink)" fill="#fff" id="blobs"></g>
+          </mask>
+          <clipPath id="poster-clip"><rect width="474" height="600" rx="3"/></clipPath>
+        </defs>
+        <g clip-path="url(#poster-clip)">
+          <g mask="url(#ink-mask)">
+            <rect id="poster-bg" width="474" height="600"/>
+            <image id="poster-img" width="474" height="600" preserveAspectRatio="xMidYMid slice"/>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <main>
+      <div class="toolbar">
+        <div class="regions" role="group" aria-label="지역 고르기" id="regions"></div>
+        <label class="switch">
+          <input type="checkbox" id="indoor-only">
+          <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+          <span class="switch-label">실내만 보기</span>
+        </label>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="layout">
+        <section class="cards" id="cards" aria-label="갈 만한 곳"></section>
+        <div class="map-wrap">
+          <div class="map" id="map" role="region" aria-label="장소 지도"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="credits">
+      <details>
+        <summary class="btn">사진 출처</summary>
+        <ul id="credits"></ul>
+      </details>
+    </footer>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="script.js"></script>
+  <script src="shelf.js"></script>
 </body>
 </html>
