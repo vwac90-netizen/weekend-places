@@ -1,8 +1,8 @@
 /* 색은 여기 한 곳에서만 정한다. 카드 · 버튼 · 지도 마커가 모두 이 변수를 쓴다. */
 :root {
-  --color-primary: #2563eb;
-  --color-primary-dark: #1d4ed8;
-  --color-primary-soft: #eff6ff;
+  --color-primary: #2e7d32;
+  --color-primary-dark: #1b5e20;
+  --color-primary-soft: #e8f5e9;
   --color-on-primary: #ffffff;
   --color-text: #1e293b;
   --color-muted: #64748b;
