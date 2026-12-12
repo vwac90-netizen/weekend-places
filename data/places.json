@@ -12,196 +12,280 @@
       "name": "경복궁",
       "desc": "한복 입고 걷기 좋은 조선 대표 궁궐",
       "kind": "궁궐",
-      "source": "https://mediahub.seoul.go.kr/archives/2018883"
+      "source": "https://mediahub.seoul.go.kr/archives/2018883",
+      "lat": 37.57975,
+      "lng": 126.97668,
+      "geo": "https://www.openstreetmap.org/relation/5501517"
     },
     {
       "region": "서울",
       "name": "북촌한옥마을",
       "desc": "한옥 골목에서 전통 정취를 느끼는 마을",
       "kind": "마을",
-      "source": "https://mediahub.seoul.go.kr/archives/2018883"
+      "source": "https://mediahub.seoul.go.kr/archives/2018883",
+      "lat": 37.58239,
+      "lng": 126.98586,
+      "geo": "https://www.openstreetmap.org/node/2669684119"
     },
     {
       "region": "서울",
       "name": "남산",
       "desc": "숲길과 서울 야경을 즐기는 도심 속 산",
       "kind": "산",
-      "source": "https://mediahub.seoul.go.kr/archives/2018883"
+      "source": "https://mediahub.seoul.go.kr/archives/2018883",
+      "lat": 37.55221,
+      "lng": 126.98796,
+      "geo": "https://www.openstreetmap.org/node/288169256"
     },
     {
       "region": "서울",
       "name": "N서울타워",
       "desc": "남산 위에서 서울 야경을 보는 전망대",
       "kind": "전망대",
-      "source": "https://mediahub.seoul.go.kr/archives/179422"
+      "source": "https://mediahub.seoul.go.kr/archives/179422",
+      "lat": 37.55127,
+      "lng": 126.98828,
+      "geo": "https://www.openstreetmap.org/node/3863007895"
     },
     {
       "region": "서울",
       "name": "국립중앙박물관",
       "desc": "진흥왕순수비 · 고려청자를 보는 박물관",
       "kind": "박물관",
-      "source": "https://www.seoul.go.kr/story/seoulhistory/pc.html"
+      "source": "https://www.seoul.go.kr/story/seoulhistory/pc.html",
+      "lat": 37.52396,
+      "lng": 126.98031,
+      "geo": "https://www.openstreetmap.org/way/168364800"
     },
     {
       "region": "서울",
       "name": "서울숲",
       "desc": "도심에서 산책하기 좋은 큰 숲 공원",
       "kind": "공원",
-      "source": "https://mediahub.seoul.go.kr/archives/2018883"
+      "source": "https://mediahub.seoul.go.kr/archives/2018883",
+      "lat": 37.54359,
+      "lng": 127.04474,
+      "geo": "https://www.openstreetmap.org/node/6312484234"
     },
     {
       "region": "서울",
       "name": "관악산",
       "desc": "서울 도심에서 오르는 등산 명소",
       "kind": "산",
-      "source": "https://mediahub.seoul.go.kr/archives/2018883"
+      "source": "https://mediahub.seoul.go.kr/archives/2018883",
+      "lat": 37.46874,
+      "lng": 126.94533,
+      "geo": "https://www.openstreetmap.org/node/8401534566"
     },
     {
       "region": "서울",
       "name": "남대문시장",
       "desc": "600년 역사를 지닌 서울 전통시장",
       "kind": "시장",
-      "source": "https://mediahub.seoul.go.kr/archives/2018883"
+      "source": "https://mediahub.seoul.go.kr/archives/2018883",
+      "lat": 37.55817,
+      "lng": 126.97763,
+      "geo": "https://www.openstreetmap.org/node/357843504"
     },
     {
       "region": "서울",
       "name": "명동",
       "desc": "쇼핑과 길거리 음식이 모인 번화가",
       "kind": "거리",
-      "source": "https://mediahub.seoul.go.kr/archives/2018883"
+      "source": "https://mediahub.seoul.go.kr/archives/2018883",
+      "lat": 37.56131,
+      "lng": 126.98509,
+      "geo": "https://www.openstreetmap.org/relation/3884091"
     },
     {
       "region": "부산",
       "name": "해운대해수욕장",
       "desc": "사계절 축제가 열리는 부산 대표 해변",
       "kind": "바다",
-      "source": "https://www.wikitree.co.kr/articles/393423"
+      "source": "https://www.wikitree.co.kr/articles/393423",
+      "lat": 35.15918,
+      "lng": 129.15903,
+      "geo": "https://www.openstreetmap.org/node/4943685023"
     },
     {
       "region": "부산",
       "name": "태종대",
       "desc": "해안 절벽 절경이 펼쳐지는 명승지",
       "kind": "공원",
-      "source": "https://www.wikitree.co.kr/articles/393423"
+      "source": "https://www.wikitree.co.kr/articles/393423",
+      "lat": 35.05851,
+      "lng": 129.08769,
+      "geo": "https://www.openstreetmap.org/way/131451630"
     },
     {
       "region": "부산",
       "name": "감천문화마을",
       "desc": "산비탈 골목을 걸으며 체험하는 마을",
       "kind": "마을",
-      "source": "https://www.wikitree.co.kr/articles/393423"
+      "source": "https://www.wikitree.co.kr/articles/393423",
+      "lat": 35.09634,
+      "lng": 129.00879,
+      "geo": "https://www.openstreetmap.org/way/382693934"
     },
     {
       "region": "부산",
       "name": "송도해수욕장",
       "desc": "우리나라 제1호 해수욕장",
       "kind": "바다",
-      "source": "https://www.wikitree.co.kr/articles/393423"
+      "source": "https://www.wikitree.co.kr/articles/393423",
+      "lat": 35.07551,
+      "lng": 129.01731,
+      "geo": "https://www.openstreetmap.org/way/474957001"
     },
     {
       "region": "부산",
       "name": "자갈치시장",
       "desc": "부산의 정겨움을 느끼는 수산시장",
       "kind": "시장",
-      "source": "https://www.wikitree.co.kr/articles/393423"
+      "source": "https://www.wikitree.co.kr/articles/393423",
+      "lat": 35.09574,
+      "lng": 129.02512,
+      "geo": "https://www.openstreetmap.org/way/502017125"
     },
     {
       "region": "부산",
       "name": "마린시티",
       "desc": "바다 옆 스카이라인과 야경 명소",
       "kind": "거리",
-      "source": "https://www.wikitree.co.kr/articles/393423"
+      "source": "https://www.wikitree.co.kr/articles/393423",
+      "lat": 35.1555,
+      "lng": 129.14728,
+      "geo": "https://www.openstreetmap.org/way/1564921650"
     },
     {
       "region": "강릉",
       "name": "경포대",
       "desc": "경포호를 내려다보는 강릉 대표 명소",
       "kind": "누각",
-      "source": "https://v.daum.net/v/BNW6Wxo953"
+      "source": "https://v.daum.net/v/BNW6Wxo953",
+      "lat": 37.79475,
+      "lng": 128.89636,
+      "geo": "https://www.openstreetmap.org/way/468962074"
     },
     {
       "region": "강릉",
       "name": "경포해변",
       "desc": "여름 피서지로 인기 높은 강릉 해변",
       "kind": "바다",
-      "source": "https://v.daum.net/v/BNW6Wxo953"
+      "source": "https://v.daum.net/v/BNW6Wxo953",
+      "lat": 37.80447,
+      "lng": 128.9053,
+      "geo": "https://www.openstreetmap.org/node/9295646606"
     },
     {
       "region": "강릉",
       "name": "오죽헌",
       "desc": "경포 주변의 역사 명소",
       "kind": "유적",
-      "source": "https://v.daum.net/v/BNW6Wxo953"
+      "source": "https://v.daum.net/v/BNW6Wxo953",
+      "lat": 37.77897,
+      "lng": 128.88008,
+      "geo": "https://www.openstreetmap.org/node/9295645960"
     },
     {
       "region": "강릉",
       "name": "정동진",
       "desc": "해돋이와 기찻길로 유명한 바닷가",
       "kind": "바다",
-      "source": "https://v.daum.net/v/BNW6Wxo953"
+      "source": "https://v.daum.net/v/BNW6Wxo953",
+      "lat": 37.69183,
+      "lng": 129.03251,
+      "geo": "https://www.openstreetmap.org/node/4292242739"
     },
     {
       "region": "강릉",
       "name": "강릉중앙시장",
       "desc": "닭강정 · 어묵 등 먹거리 전통시장",
       "kind": "시장",
-      "source": "https://v.daum.net/v/BNW6Wxo953"
+      "source": "https://v.daum.net/v/BNW6Wxo953",
+      "lat": 37.75276,
+      "lng": 128.89814,
+      "geo": "https://www.openstreetmap.org/way/318198137"
     },
     {
       "region": "강릉",
       "name": "초당순두부마을",
       "desc": "순두부 · 두부 요리로 유명한 마을",
       "kind": "마을",
-      "source": "https://v.daum.net/v/BNW6Wxo953"
+      "source": "https://v.daum.net/v/BNW6Wxo953",
+      "lat": 37.79114,
+      "lng": 128.91552,
+      "geo": "https://www.openstreetmap.org/node/9295645737"
     },
     {
       "region": "경주",
       "name": "불국사",
       "desc": "천년 역사를 품은 세계유산 사찰",
       "kind": "유적",
-      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
+      "lat": 35.78899,
+      "lng": 129.33089,
+      "geo": "https://www.openstreetmap.org/way/382655135"
     },
     {
       "region": "경주",
       "name": "석굴암",
       "desc": "본존불이 있는 신라 불교 예술의 석굴",
       "kind": "유적",
-      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
+      "lat": 35.7948,
+      "lng": 129.3492,
+      "geo": "https://www.openstreetmap.org/way/382647781"
     },
     {
       "region": "경주",
       "name": "대릉원",
       "desc": "천마총이 있는 신라 고분 공원",
       "kind": "유적",
-      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol151/html/sub1-3.html"
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol151/html/sub1-3.html",
+      "lat": 35.83895,
+      "lng": 129.21193,
+      "geo": "https://www.openstreetmap.org/way/382249596"
     },
     {
       "region": "경주",
       "name": "첨성대",
       "desc": "신라의 천문 관측소, 야경 명소",
       "kind": "유적",
-      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
+      "lat": 35.8347,
+      "lng": 129.21898,
+      "geo": "https://www.openstreetmap.org/way/382132601"
     },
     {
       "region": "경주",
       "name": "동궁과 월지",
       "desc": "신라 왕실 별궁과 달빛 연못",
       "kind": "궁궐",
-      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
+      "lat": 35.8347,
+      "lng": 129.22644,
+      "geo": "https://www.openstreetmap.org/way/477417220"
     },
     {
       "region": "경주",
       "name": "황리단길",
       "desc": "기와지붕 아래 카페 · 공방 골목",
       "kind": "거리",
-      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
+      "lat": 35.8389,
+      "lng": 129.2098,
+      "geo": "https://www.openstreetmap.org/node/3756798918"
     },
     {
       "region": "경주",
       "name": "교촌마을",
       "desc": "월정교와 이어 걷는 한옥 마을",
       "kind": "마을",
-      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html",
+      "lat": 35.82965,
+      "lng": 129.21492,
+      "geo": "https://www.openstreetmap.org/node/5570689923"
     }
   ]
 }

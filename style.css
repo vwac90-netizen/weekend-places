@@ -1,11 +1,15 @@
+/* 색은 여기 한 곳에서만 정한다. 카드 · 버튼 · 지도 마커가 모두 이 변수를 쓴다. */
 :root {
-  --blue: #2563eb;
-  --blue-dark: #1d4ed8;
-  --blue-soft: #eff6ff;
-  --ink: #1e293b;
-  --muted: #64748b;
-  --line: #e2e8f0;
-  --bg: #f8fafc;
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-soft: #eff6ff;
+  --color-on-primary: #ffffff;
+  --color-text: #1e293b;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-surface: #ffffff;
+  --color-bg: #f8fafc;
+  --radius: 12px;
 }
 
 * { box-sizing: border-box; }
@@ -13,8 +17,8 @@
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-  color: var(--ink);
-  background: var(--bg);
+  color: var(--color-text);
+  background: var(--color-bg);
   line-height: 1.6;
   word-break: keep-all;
 }
@@ -22,59 +26,79 @@ body {
 .top {
   padding: 40px 20px 32px;
   text-align: center;
-  color: #fff;
-  background: var(--blue);
+  color: var(--color-on-primary);
+  background: var(--color-primary);
 }
 .top h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.6rem); }
 .top .intro { margin: 8px 0 0; opacity: .9; }
 
-main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
 
+/* 지역 버튼 */
 .regions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .regions button {
   min-height: 44px;
   padding: 8px 20px;
-  border: 1px solid var(--blue);
+  border: 1px solid var(--color-primary);
   border-radius: 999px;
-  color: var(--blue);
-  background: #fff;
+  color: var(--color-primary);
+  background: var(--color-surface);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
-.regions button:hover { background: var(--blue-soft); }
-.regions button[aria-pressed="true"] { color: #fff; background: var(--blue); }
-.regions button:focus-visible { outline: 3px solid var(--blue-dark); outline-offset: 2px; }
+.regions button:hover { background: var(--color-primary-soft); }
+.regions button[aria-pressed="true"] { color: var(--color-on-primary); background: var(--color-primary); }
+.regions button:focus-visible { outline: 3px solid var(--color-primary-dark); outline-offset: 2px; }
 
-.count { margin: 20px 0 12px; color: var(--muted); text-align: center; }
+.count { margin: 20px 0 12px; color: var(--color-muted); text-align: center; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+/* 카드 목록(왼쪽) + 지도(오른쪽). 좁은 화면은 지도가 위 */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.map-wrap { position: sticky; top: 16px; }
+.map {
+  height: calc(100vh - 32px);
+  max-height: 640px;
+  min-height: 320px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-primary-soft);
+}
+.map-note { padding: 24px; color: var(--color-muted); text-align: center; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
 
 .card {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--blue);
-  border-radius: 12px;
-  background: #fff;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: box-shadow .15s, border-color .15s;
 }
+.card:hover { box-shadow: 0 4px 14px color-mix(in srgb, var(--color-primary) 14%, transparent); }
+.card:focus-visible { outline: 3px solid var(--color-primary-dark); outline-offset: 2px; }
+.card.is-active { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary); background: var(--color-primary-soft); }
 .card .kind {
   align-self: flex-start;
   padding: 2px 10px;
   border-radius: 999px;
-  color: var(--blue-dark);
-  background: var(--blue-soft);
+  color: var(--color-primary-dark);
+  background: var(--color-primary-soft);
   font-size: .8rem;
   font-weight: 600;
 }
-.card h2 { margin: 4px 0 0; font-size: 1.15rem; }
-.card p { margin: 0; color: var(--muted); }
+.card.is-active .kind { background: var(--color-surface); }
+.card h2 { margin: 4px 0 0; font-size: 1.1rem; }
+.card p { margin: 0; color: var(--color-muted); }
 .card .source {
   margin-top: auto;
   padding-top: 8px;
-  color: var(--blue);
+  color: var(--color-primary);
   font-size: .85rem;
   text-decoration: none;
 }
@@ -83,9 +107,20 @@ main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
 .empty {
   grid-column: 1 / -1;
   padding: 40px 16px;
-  border: 1px dashed var(--line);
-  border-radius: 12px;
-  color: var(--muted);
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius);
+  color: var(--color-muted);
   text-align: center;
-  background: #fff;
+  background: var(--color-surface);
+}
+
+/* 지도 팝업 글자 */
+.leaflet-popup-content { margin: 10px 14px; font: inherit; color: var(--color-text); }
+.leaflet-popup-content b { color: var(--color-primary-dark); }
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .map-wrap { position: sticky; top: 0; z-index: 1; order: -1; padding-bottom: 8px; background: var(--color-bg); }
+  .map { height: 260px; min-height: 0; }
+  .cards { grid-template-columns: 1fr; }
 }

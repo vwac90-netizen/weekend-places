@@ -1,1 +1,56 @@
 # github-lab
+
+지역을 고르면 갈 만한 곳을 카드와 지도로 보여 주는 웹 앱 **「주말 어디갈까」** 입니다.
+
+- 공개 주소: https://vwac90-netizen.github.io/weekend-places/
+- 만든 계기: AI Next Circle 1기 3주차 세미나 「Vibe Coding을 통한 GitHub 코드 배포와 활용법」 실습(2026-12-12)
+
+## 할 수 있는 것
+
+- 지역 버튼(서울 · 부산 · 강릉 · 경주 · 제주도)을 누르면 그 지역 장소만 카드로 나옵니다.
+- 카드를 누르면 지도가 그 장소로 이동하고, 마커를 누르면 해당 카드가 강조됩니다.
+- 카드마다 [참고한 글 보기]로 장소 정보를 가져온 원문을 열 수 있습니다.
+- 제주도는 아직 장소가 없어 "갈 만한 곳이 아직 없어요"가 나옵니다.
+
+## 파일
+
+| 파일 | 역할 |
+|---|---|
+| `index.html` | 화면 뼈대(제목 · 지역 버튼 · 카드 · 지도 자리) |
+| `style.css` | 모양. 색은 맨 위 `--color-*` 변수 한 곳에서 정함 |
+| `script.js` | `data/places.json`을 읽어 버튼 · 카드 · 지도 마커를 그림 |
+| `data/places.json` | 지역 목록(`regions`)과 장소(`places`) 데이터 |
+
+## 데이터 모양
+
+```json
+{
+  "region": "서울",
+  "name": "경복궁",
+  "desc": "한복 입고 걷기 좋은 조선 대표 궁궐",
+  "kind": "궁궐",
+  "source": "장소 설명을 확인한 웹 주소",
+  "lat": 37.57975,
+  "lng": 126.97668,
+  "geo": "좌표를 찾은 OpenStreetMap 주소"
+}
+```
+
+- `desc`는 30자 이내 한 줄, 영업시간 · 가격처럼 자주 바뀌는 정보는 넣지 않습니다.
+- 좌표는 OpenStreetMap 장소 검색(Nominatim)으로 찾았습니다(2026-12-12). 마린시티 · 강릉중앙시장은 그 지역 도로 위치라 대략적인 위치입니다.
+
+## 내 컴퓨터에서 보기
+
+`data/places.json`을 읽어야 해서 파일을 더블클릭하면 데이터가 안 나옵니다. 간단한 로컬 서버로 엽니다.
+
+```bash
+python -m http.server 8080
+```
+
+브라우저에서 `http://localhost:8080/` 을 엽니다.
+
+## 사용한 것
+
+- HTML · CSS · JavaScript만 사용(서버 · DB 없음)
+- 지도: [Leaflet](https://leafletjs.com/) 1.9.4 + [OpenStreetMap](https://www.openstreetmap.org/copyright) 타일(API 키 필요 없음)
+- 배포: GitHub Pages(main 브랜치 맨 위 폴더)
