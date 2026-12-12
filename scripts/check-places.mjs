@@ -1,5 +1,5 @@
 // 장소 데이터 검사 — PR마다 GitHub Actions에서 돈다. 내 컴퓨터에서는: node scripts/check-places.mjs
-// 규칙: region · name · desc 필수(빈 글자 "" = 없음), indoor는 true 또는 false,
+// 규칙: region · name · desc 필수(빈 글자 "" = 없음), desc는 30자 이하, indoor는 true 또는 false,
 //       image가 있으면 응답 200 + Content-Type image/* 여야 함(image 칸은 아직 선택 — 이슈 #3)
 import { readFile } from 'node:fs/promises';
 
@@ -25,6 +25,7 @@ async function opensAsImage(url) {
 let images = 0;
 for (const [i, p] of places.entries()) {
   for (const f of ['region', 'name', 'desc']) if (empty(p[f])) bad(i, p, f, '비어 있음');
+  if (!empty(p.desc) && [...p.desc].length > 30) bad(i, p, 'desc', `30자 넘음(지금 ${[...p.desc].length}자)`);
   if (p.indoor !== true && p.indoor !== false) bad(i, p, 'indoor', `${JSON.stringify(p.indoor)}임(true / false 여야 함)`);
   if (!empty(p.image)) {
     images++;
